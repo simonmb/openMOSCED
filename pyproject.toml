@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openmosced"
+version = "1.0.0"
+description = "Predictive open-source group-contribution MOSCED model for limiting activity coefficients of neutral molecules in molecular solvents and ionic liquids"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy", "rdkit", "molecule-resolver>=0.8.1"]
+license = {text = "LGPL-3.0-or-later"}
+authors = [{name = "Simon Müller"}, {name = "Edgar I. Sanchez Medina"}]
+keywords = ["MOSCED", "activity coefficient", "infinite dilution", "ionic liquids", "group contribution", "thermodynamics"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: GNU Lesser General Public License v3 or later (LGPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+]
+
+[project.urls]
+Homepage = "https://github.com/simonmb/openMOSCED"
+Issues = "https://github.com/simonmb/openMOSCED/issues"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+openmosced = "openmosced.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"openmosced.data" = ["*.json"]
+
+[tool.pytest.ini_options]
+markers = ["network: needs internet access (name lookup with MoleculeResolver); skipped if the services are not reachable"]

@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.vscode/
+.idea/
+
+# The experimental data set (IDAC) is not part of this repository.
+*.csv
+*.xlsx
+*.pkl
+*.npy
