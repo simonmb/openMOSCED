@@ -11,7 +11,7 @@ def main(argv=None):
     ap.add_argument('--model', default='auto', choices=['auto'] + MODELS)
     ap.add_argument('--all', action='store_true', help='evaluate every model that applies')
     ap.add_argument('-v', '--verbose', action='store_true', help='show how each component was described')
-    ap.add_argument('--cite', action='store_true', help='print the reference of openMOSCED and its data set')
+    ap.add_argument('--cite', action='store_true', help='print the references to cite (openMOSCED and MoleculeResolver)')
     a = ap.parse_args(argv)
     if a.cite:
         print(CITATION); return 0

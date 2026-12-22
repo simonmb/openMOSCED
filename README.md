@@ -145,30 +145,30 @@ it contains no experimental values.
 
 ## How to cite
 
-If you use openMOSCED or its data set, please cite the accompanying paper (not yet published; the reference will be
-added here):
+If you use openMOSCED or its data set, please cite the accompanying paper, available as a preprint on arXiv:
 
 > S. Müller, E. I. Sanchez Medina, P. D. Ensley Solis, *openMOSCED: A Predictive Open-Source Group-Contribution Model
-> for Neutral Molecules and Ionic Liquids*, JOURNAL, VOLUME (YEAR), PAGES, doi:DOI.
+> for Neutral Molecules and Ionic Liquids*, arXiv:2612.34574 (2026), [arxiv.org/abs/2612.34574](https://arxiv.org/abs/2612.34574).
 
 ```bibtex
-@article{openMOSCED,
-  author  = {M{\"u}ller, Simon and Sanchez Medina, Edgar Ivan and Ensley Solis, Priscilla Debanhi},
-  title   = {{openMOSCED}: A Predictive Open-Source Group-Contribution Model for Neutral Molecules and Ionic Liquids},
-  journal = {JOURNAL},
-  year    = {YEAR},
-  volume  = {VOLUME},
-  pages   = {PAGES},
-  doi     = {DOI}
+@misc{openMOSCED,
+  author        = {M{\"u}ller, Simon and Sanchez Medina, Edgar Ivan and Ensley Solis, Priscilla Debanhi},
+  title         = {{openMOSCED}: A Predictive Open-Source Group-Contribution Model for Neutral Molecules and Ionic Liquids},
+  year          = {2026},
+  eprint        = {2612.34574},
+  archivePrefix = {arXiv},
+  primaryClass  = {physics.chem-ph},
+  url           = {https://arxiv.org/abs/2612.34574}
 }
 ```
 
-The same reference is printed by `openmosced --cite` and is available as `openmosced.CITATION`. Please also cite the
-archived version of this software (Zenodo DOI to be added).
+Please also cite the archived version of this software (Zenodo DOI to be added).
 
 The classification of the input also relies on MoleculeResolver; please cite it as well:
 S. Müller, *How to crack a SMILES: automatic crosschecked chemical structure resolution across multiple services using
 MoleculeResolver*, J. Cheminformatics 17, 117 (2025), [doi:10.1186/s13321-025-01064-7](https://doi.org/10.1186/s13321-025-01064-7).
+
+Both references are printed by `openmosced --cite` and are available as `openmosced.CITATION`.
 
 ## License
 

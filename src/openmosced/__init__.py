@@ -15,10 +15,14 @@ from .core import ln_gamma_inf as _mosced
 from .models import MODELS, DESCRIPTION, NotCovered, load
 from .species import parse, IonicLiquid
 
-__version__ = '1.0.0'
+__version__ = '1.0.1'
 CITATION = ('S. Müller, E. I. Sanchez Medina, P. D. Ensley Solis, openMOSCED: A Predictive Open-Source '
-            'Group-Contribution Model for Neutral Molecules and Ionic Liquids, JOURNAL, VOLUME (YEAR), PAGES, doi:DOI '
-            '(paper not yet published; the experimental data set is in its Supporting Information).')
+            'Group-Contribution Model for Neutral Molecules and Ionic Liquids, arXiv:2612.34574 (2026), '
+            'https://arxiv.org/abs/2612.34574\n\n'
+            'The input is classified with MoleculeResolver; please cite it as well:\n'
+            'S. Müller, How to crack a SMILES: automatic crosschecked chemical structure resolution across multiple '
+            'services using MoleculeResolver, J. Cheminformatics 17, 117 (2025), '
+            'https://doi.org/10.1186/s13321-025-01064-7')
 # most accurate first for the systems each model can describe (cross-validation on the 2026 IDAC data):
 # known IL -> M0; new IL from known ions -> M2 (cation groups; M1 if M2 cannot describe it); new anion -> M3 (more accurate
 # than M4 for unseen anions: 0.575 vs 0.610 at neutral weight 4, 0.503 vs 0.631 at weight 1); new molecule -> M4, then M6
