@@ -4,6 +4,10 @@ openMOSCED is a predictive open-source group-contribution model for limiting act
 molecules, both in molecular solvents and in ionic liquids (ILs). The input is SMILES or compound names. ILs are built from
 their ions, and molecules or ions without data can be predicted by group contribution.
 
+```
+pip install openMOSCED
+```
+
 ```python
 from openmosced import gamma_inf
 
@@ -97,7 +101,7 @@ model and validation scheme is given in the accompanying paper.
 ## Install
 
 ```
-pip install git+https://github.com/simonmb/openMOSCED.git
+pip install openMOSCED
 ```
 
 Python 3.11 or newer (required by MoleculeResolver); the dependencies NumPy, RDKit and MoleculeResolver are installed
