@@ -38,7 +38,7 @@ openmosced ethanol water -v     # names are resolved to SMILES
 
 ## Input
 
-- **Solute:** a neutral molecule as SMILES or name. ILs can only be solvents, because MOSCED-IL describes the solvent side
+- **Solute:** a neutral molecule as SMILES or name. ILs can only be solvents, because the models describe the solvent side
   of an IL only.
 - **Solvent:** a neutral molecule, or an IL as dot-separated ions (`cation.anion`, repeat an ion for 1:2 salts) or by
   its name.
@@ -72,7 +72,8 @@ openmosced ethanol water -v     # names are resolved to SMILES
 
 `model='auto'` (the default) uses the first model in the order M0 → M2 → M1 → M3 → M4 → M6 → M5 that can
 describe both components; the order follows the cross-validated errors. A measured IL uses M0, a new IL of known
-ions M2, an IL with a new anion M3, and a new molecule M4 (also in an IL with a new anion). The result reports the model it used (`r.model`) and how each component was described.
+ions or with a new cation M2, an IL with a new anion M3, and a new molecule M4 (also in an IL with a new anion). The
+result reports the model it used (`r.model`) and how each component was described (`r.solute_route`, `r.solvent_route`).
 
 | Model | ILs | Molecules | Can predict |
 |---|---|---|---|
@@ -91,9 +92,10 @@ How IL parameters are mixed from ion parameters:
 
 Molar volumes: Bouteloup & Mathieu increments for molecules; for ions, the van der Waals volume (Zhao et al.) converted
 with a line fitted to the experimental molar volumes of 1,995 ILs at 298.15 K (Paduszyński 2019), which reproduces them
-within 3.7 % on average. Molecules without Bouteloup increments use a line fitted to the Bouteloup volumes instead.
+within 3.7 % on average. Methane and molecules without Bouteloup increments use the van der Waals volume with a line fitted
+to the Bouteloup volumes instead.
 
-Molecules with at most one carbon atom (water, methanol, chloromethanes, …) always need fitted parameters.
+Molecules with at most one carbon atom (nC ≤ 1: water, methanol, chloromethanes, …) always need fitted parameters.
 
 The parameters are the fits with the neutral data weighted four times, refined by basin hopping. The error of each
 model and validation scheme is given in the accompanying paper.
@@ -111,7 +113,7 @@ For development and tests:
 ```
 git clone https://github.com/simonmb/openMOSCED.git
 cd openMOSCED
-pip install -e .[test]
+pip install -e ".[test]"
 pytest
 ```
 
@@ -124,22 +126,23 @@ definitions and the universal constants. The experimental data are not part of t
 
 ## Known limitations
 
-- Ions that are resonance forms or stereoisomers of each other were merged before fitting; molecule-resolver
+- Ions that are resonance forms or stereoisomers of each other were merged before fitting; MoleculeResolver
   decided which ions are equivalent. Thiocyanate written `N#C[S-]` or `[N-]=C=S`, and racemic or (S)-lactate,
   therefore share one set of parameters (`src/openmosced/data/ion_alias.json`). An ion that is not in the training data is built
   from groups in a canonical resonance form, so the prediction does not depend on where the charge is written: of the
   RDKit resonance structures, those with the fewest charged atoms, then the most aromatic atoms, then the
   lexicographically first canonical SMILES. The training ions were typed the same way.
 - Group-contribution predictions for unseen molecules in ILs are least reliable for amines and halogenated compounds
-  (cross-validated errors of 0.7 to 1.05 in ln γ∞) and, with M6, for thiophenes (0.98).
-- ILs with an anion that is not in the training data are predicted with errors of about 0.7 in ln γ∞.
+  (cross-validated errors of 0.66 to 0.97 in ln γ∞) and, with M6, for thiophenes (1.12).
+- ILs with an anion that is not in the training data are predicted with errors of about 0.6 in ln γ∞.
 
 ## Data
 
 The experimental data set on which the parameters were fitted (95,127 limiting activity coefficients from 660
 publications, with references, documented corrections and the flags of the 6,095 entries that were not used in the fits)
-is not distributed with this package. It is published in the Supporting Information of the openMOSCED paper (see How to
-cite). If you use the data, please cite the paper and the original publications given for each entry.
+is not distributed with this package. It is available as an ancillary file of the
+[arXiv preprint](https://arxiv.org/abs/2612.34574) (`idac_dataset.csv.gz`, described in `README_data.md`). If you use
+the data, please cite the paper and the original publications given for each entry.
 `tests/reference_rows.json` lists 300 systems per model with the predictions of the fitting code, as a regression test;
 it contains no experimental values.
 
@@ -162,8 +165,6 @@ If you use openMOSCED or its data set, please cite the accompanying paper, avail
 }
 ```
 
-Please also cite the archived version of this software (Zenodo DOI to be added).
-
 The classification of the input also relies on MoleculeResolver; please cite it as well:
 S. Müller, *How to crack a SMILES: automatic crosschecked chemical structure resolution across multiple services using
 MoleculeResolver*, J. Cheminformatics 17, 117 (2025), [doi:10.1186/s13321-025-01064-7](https://doi.org/10.1186/s13321-025-01064-7).
@@ -172,10 +173,5 @@ Both references are printed by `openmosced --cite` and are available as `openmos
 
 ## License
 
-Copyright (C) 2026 Simon Müller, Edgar I. Sanchez Medina.
-
-openMOSCED is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public
-License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
-version. It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
-warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See `LICENSE` (GNU LGPL v3) and `COPYING` (GNU GPL v3,
-on which the LGPL builds) for details.
+Copyright (C) 2026 Simon Müller, Edgar I. Sanchez Medina.\
+Licensed under LGPL-3.0-or-later, see `LICENSE` and `COPYING`.

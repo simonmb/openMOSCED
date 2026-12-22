@@ -15,7 +15,7 @@ from .core import ln_gamma_inf as _mosced
 from .models import MODELS, DESCRIPTION, NotCovered, load
 from .species import parse, IonicLiquid
 
-__version__ = '1.0.1'
+__version__ = '1.0.2'
 CITATION = ('S. Müller, E. I. Sanchez Medina, P. D. Ensley Solis, openMOSCED: A Predictive Open-Source '
             'Group-Contribution Model for Neutral Molecules and Ionic Liquids, arXiv:2612.34574 (2026), '
             'https://arxiv.org/abs/2612.34574\n\n'
